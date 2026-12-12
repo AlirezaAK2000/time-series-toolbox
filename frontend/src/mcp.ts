@@ -33,6 +33,6 @@ export async function continueInChat(feedback: Record<string, unknown>): Promise
   const id = String(feedback.feedback_id);
   const prompt = `Read time series feedback ${id} using get_feedback and continue the analysis.`;
   return await sendChatContext(feedback, prompt)
-    ? `Saved feedback ${id} and sent a follow-up to Claude.`
+    ? `Saved feedback ${id} and sent a follow-up to the conversation.`
     : `Feedback saved. Paste into chat: ${prompt}`;
 }

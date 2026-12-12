@@ -1,8 +1,10 @@
-# Time Series Toolbox for Claude Desktop
+# Time Series Toolbox
 
-Import CSV, Excel, Parquet, or historical Open-Meteo weather data and analyze it with Claude Desktop. The Python MCP server handles data quality, versioned preprocessing, statistical analysis, anomaly detection, forecasts, and validation. The Import Dataset app accepts data inside the conversation. Four analytical apps let you explore results, change parameters, and send decisions back to the conversation. Claude Desktop hosts the chat and chooses tools. All model fitting and analytical storage run on your computer.
+Time Series Toolbox is a local Model Context Protocol (MCP) server for analyzing and forecasting time series. Import CSV, Excel, Parquet, or historical Open-Meteo weather data. The Python server handles data quality, versioned preprocessing, statistical analysis, anomaly detection, forecasting, and backtesting.
 
-MCP tool responses give Claude summaries and result IDs. Paged result tables are available when Claude needs individual values. Interactive views retrieve bounded chart data from the same server and issue new tool calls when you change an analytical parameter. No API key or cloud deployment is needed for the toolbox. Claude still receives the summaries, requested data pages, and feedback used in the conversation.
+Connect from an MCP host that supports local servers over stdio. With MCP Apps support, the host can display five interactive views for importing data and exploring results in the conversation. The analytical tools also work in tool-only clients. Claude Desktop is one configuration example below.
+
+The server runs analysis and stores results locally. Tool responses return summaries and result IDs. Hosts can request paginated result tables, and interactive views fetch chart data and send new tool calls when you change an analytical parameter.
 
 ## Project showcase
 
@@ -15,13 +17,13 @@ npm --prefix frontend run build:showcase
 
 Open [the local introduction](docs/index.html) after building. To publish, select **GitHub Actions** under your repository’s **Settings → Pages → Build and deployment**. Run **Deploy project showcase** under **Actions**. The workflow builds the frontend and publishes `docs/`. Subsequent changes on the default branch publish automatically.
 
-To regenerate the public widget examples, run `uv run --locked python -m scripts.export_pages_examples`. The exporter uses the bundled AirPassengers CSV and an isolated temporary registry. The [AirPassengers dataset documentation](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/AirPassengers.html) describes the underlying series. The site’s 1956 Skytrain photograph is credited to [NASA / NACA](https://www.nasa.gov/image-article/douglas-r4d-skytrain-2/).
+To regenerate the public widget examples, run `uv run --locked python -m scripts.export_pages_examples`. The exporter uses the bundled AirPassengers CSV and an isolated temporary registry. The [AirPassengers dataset documentation](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/AirPassengers.html) describes the underlying series.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    U["User"] <--> H["Claude Desktop"]
+    U["User"] <--> H["MCP host (with MCP Apps for widgets)"]
     H <-->|"MCP over local stdio"| S["Python MCP server"]
     H <-->|"MCP Apps messages"| I["Sandboxed React / Plotly view"]
     S --> A["Pandas / SciPy / Statsmodels<br/>Ruptures / StatsForecast / LightGBM"]
@@ -44,11 +46,11 @@ cd ~/projects/mcp_app
 docker compose up -d
 ```
 
-Compose builds the image on the first launch and starts the toolbox. After the one-time setup below, open Claude Desktop and ask **“Open Import Dataset.”** Choose a file from your computer or try an [example CSV](#example-input-files). The registry starts empty. Uploads and analysis results persist in the named volume across restarts. Stop the toolbox with `docker compose down`.
+Compose builds the image on the first launch and starts the toolbox. Connect your MCP host using the local stdio command below, then ask **“Open Import Dataset.”** Choose a file from your computer or try an [example CSV](#example-input-files). The registry starts empty. Uploads and analysis results persist in the named volume across restarts. Stop the toolbox with `docker compose down`.
 
-### Connect Claude Desktop once
+### Connect an MCP host to Docker
 
-In Claude Desktop, open **Settings → Developer → Edit Config**. Add this entry under `mcpServers`, keeping any other entries. Replace the Docker executable and Compose file paths with absolute paths for your machine. On macOS or Linux, `command -v docker` gives the executable path. On Windows, use `(Get-Command docker).Source` in PowerShell and escape backslashes in JSON.
+Register the Docker connector as a local stdio MCP server using the executable and arguments below. In Claude Desktop, open **Settings → Developer → Edit Config** and add this entry under `mcpServers`, keeping any other entries. Replace the Docker executable and Compose file paths with absolute paths for your machine. On macOS or Linux, `command -v docker` gives the executable path. On Windows, use `(Get-Command docker).Source` in PowerShell and escape backslashes in JSON.
 
 ```json
 {
@@ -64,16 +66,16 @@ In Claude Desktop, open **Settings → Developer → Edit Config**. Add this ent
 }
 ```
 
-Fully quit and reopen Claude Desktop after changing its configuration. The connector uses the running Compose service and opens the widget in chat. Your selected files are uploaded through the widget, so you can select files anywhere your file picker can access. Open-Meteo needs outbound HTTPS from the container. [Claude local MCP servers](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop) · [Docker Compose exec](https://docs.docker.com/reference/cli/docker/compose/exec/)
+Reload your host after changing its configuration. The connector uses the running Compose service and opens the widget in chat. Your selected files are uploaded through the widget, so you can select files anywhere your file picker can access. Open-Meteo needs outbound HTTPS from the container. [Claude local MCP servers](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop) · [Docker Compose exec](https://docs.docker.com/reference/cli/docker/compose/exec/)
 
 ## Native setup
 
 ### Prerequisites
 
 - Python **3.12**, `uv`, and Node.js **22.12 or later** with npm. Git is useful when obtaining the project from a remote.
-- Backend and frontend commands target macOS, Linux, and Windows. This checkout was exercised on Apple Silicon macOS. For Claude Desktop, use an official desktop build available for your OS and account with local MCP servers enabled.
+- Backend and frontend commands target macOS, Linux, and Windows. This checkout was exercised on Apple Silicon macOS. Choose a host that supports local stdio servers and supports MCP Apps for interactive views.
 - On macOS, install the LightGBM OpenMP runtime with `brew install libomp`. If you are using the locked scikit-learn wheel on Apple Silicon, the alternate launch command below can use its bundled runtime. On Debian/Ubuntu, install `libgomp1` if missing (`sudo apt-get install libgomp1`). On Windows, install the Microsoft Visual C++ Redistributable appropriate for your architecture if the LightGBM DLL cannot load. [LightGBM installation guide](https://github.com/lightgbm-org/LightGBM/blob/main/python-package/README.rst)
-- Allow space for uploads, dataset versions, results, and dependency caches. Use Claude Chat in the desktop app for the manual app checks. Managed organizations can disable custom local MCP servers. Interactive app availability and follow-up behavior can vary by build, account, and policy. [Claude local MCP servers](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop) · [Claude interactive connectors](https://support.claude.com/en/articles/13454812-use-interactive-connectors-in-claude) · [Claude enterprise settings](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)
+- Allow space for uploads, dataset versions, results, and dependency caches. Test interactive views in the host you plan to use. File selection and chat follow-up behavior can vary by host and version. [Claude local MCP servers](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop) · [Claude interactive connectors](https://support.claude.com/en/articles/13454812-use-interactive-connectors-in-claude) · [Claude enterprise settings](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)
 
 ### Installation
 
@@ -114,9 +116,9 @@ Fully quit and reopen Claude Desktop after changing its configuration. The conne
    npm --prefix frontend run build
    ```
 
-## Claude Desktop configuration
+## Connect an MCP host to the native server
 
-These steps are for the native installation. For Docker, use [Connect Claude Desktop once](#connect-claude-desktop-once).
+For a native install, configure a local stdio server using the virtual environment Python executable as the command and the absolute path to `scripts/serve.py` as its argument. Set `TS_MCP_DATA_DIR` to a writable directory for uploads and results. The following example shows how to set that up in Claude Desktop. For a container install, see [Connect an MCP host to Docker](#connect-an-mcp-host-to-docker).
 
 1. Launch Claude Desktop once. In settings, look for **Developer → Edit Config** or the local MCP server section under **Desktop app → Extensions**. The JSON file is here:
 
@@ -209,11 +211,11 @@ These steps are for the native installation. For Docker, use [Connect Claude Des
 
 4. Validate the edited JSON with `python -m json.tool "$cfg"` on macOS/Linux or `Get-Content $cfg -Raw | ConvertFrom-Json | Out-Null` in PowerShell. Fully quit and reopen Claude Desktop. In a new chat, open the connector menu, verify **time-series-toolbox** is connected, and enable its tools if prompted.
 
-5. Ask **“Open Import Dataset”**, then [upload a file](#import-a-file-from-claude-desktop).
+5. Ask **“Open Import Dataset”**, then [upload a file](#import-a-file-in-chat).
 
 ## Running the toolbox
 
-1. Ask Claude to open **Import Dataset**. Upload a file or import Open-Meteo historical data. Ask Claude to inspect the registered dataset's column types, units, and time coverage.
+1. Ask your host to open **Import Dataset**. Upload a file or import Open-Meteo historical data. Ask your host to inspect the registered dataset's column types, units, and time coverage.
 2. Run an analytical tool and use the returned `result_id` with the corresponding app opener:
 
    | App | Example computational tool | Opener |
@@ -227,7 +229,7 @@ These steps are for the native installation. For Docker, use [Connect Claude Des
 4. Send a range, anomaly review, or preferred model using the app's action. To continue explicitly, say “Use `get_feedback` for feedback ID …, then continue.” To apply confirmed measurement errors, request `handle_outliers` with their feedback ID and the original result's exact version and variable. Retrieve the new version ID and use it in later exploration.
 ### Register an existing server-side file
 
-For native installations, you can also put a CSV or Parquet file in `data/imports` and ask Claude to call `register_dataset` with these arguments.
+For native installations, you can also put a CSV or Parquet file in `data/imports` and ask your host to call `register_dataset` with these arguments.
 
 ```json
 {
@@ -246,12 +248,12 @@ For native installations, you can also put a CSV or Parquet file in `data/import
 CSV registration also accepts `csv_separator` and `timestamp_format` such as `%d/%m/%Y %H:%M`. Missing values are allowed. Timestamp cells must parse. Timestamp strings with explicit offsets are normalized to UTC and stored without a timezone marker. Naive source readings keep their wall-clock time, so align clocks and offsets before combining separately registered sources.
 
 
-## Import a file from Claude Desktop
+## Import a file in chat
 
-1. Ask Claude to open the **Import Dataset** widget, for example “Open Import Dataset so I can upload my electricity readings.”
+1. Ask your host to open the **Import Dataset** widget, for example “Open Import Dataset so I can upload my electricity readings.”
 2. On **Local file**, choose or drop a CSV, XLSX, or Parquet file and click **Preview file**. For a semicolon- or tab-delimited CSV, select the delimiter before previewing. For Excel, select one worksheet and preview it.
 3. Choose a dataset ID, the timestamp column, and the numeric measurement columns. Group labels such as station or city are optional. Set the sampling frequency and units when you know them.
-4. Click **Import file**. Click **Analyze in chat** to pass the registered dataset ID to Claude. If the host shows a prompt instead, paste it into the conversation.
+4. Click **Import file**. Click **Analyze in chat** to pass the registered dataset ID to the conversation. If the host shows a prompt instead, paste it into the conversation.
 
 The widget accepts a flat table with a single header row, at least one timestamp column, and at least one numeric measurement. Use unique, non-empty headings, one observation per timestamp per group, and plain numbers with a decimal point. Leave missing measurements blank. ISO dates and timestamps are easiest to import. Excel dates stored as date cells also work. The widget includes this example.
 
@@ -262,19 +264,19 @@ timestamp,temperature,station
 2025-01-01T08:00:00,1.8,Tabriz
 ```
 
-- Upload through the widget inside the conversation. Claude's native attachment transfer does not support custom MCP servers. The widget uses app-only tool calls to send the bytes to the local backend. The handoff to the model carries the dataset ID and schema. [Anthropic's file-transfer documentation](https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them)
+- Upload through the Import Dataset widget. It uses app-only tool calls to send the bytes to the local backend. The handoff to the model carries the dataset ID and schema.
 - The widget accepts one file per import, up to 16 MiB, 250,000 rows, 128 columns, and 4 million cells. XLSX and Parquet also have a 128 MiB expanded-size limit. The widget previews up to eight rows and the first 16 columns. It accepts up to 24 measurement columns and eight group columns.
 - For Excel, keep data on a single sheet, use a text header in row 1, and paste formulas as values if you need their results. The importer does not evaluate formulas or macros. Legacy `.xls`, `.xlsm`, password-protected workbooks, and nested Parquet data are outside the supported formats. Keep a Parquet timestamp in a normal column. CSV encoding is UTF-8, with or without a BOM.
 - Offset-aware file timestamps are normalized to UTC. Offset-free timestamps retain their clock time. Specify a custom format for dates such as `31/12/2025 15:00` using `%d/%m/%Y %H:%M`. Missing or invalid timestamps and nonnumeric measurements in selected numeric columns are reported during registration.
-- Successful imports preserve the source file under the local data directory and create a registered Parquet snapshot. Pending uploads are cancelable and expire after 24 hours of inactivity. A host must support MCP App rendering and app-to-server calls. Verify the file picker, import, and chat handoff in your Claude Desktop build.
+- Successful imports preserve the source file under the local data directory and create a registered Parquet snapshot. Pending uploads are cancelable and expire after 24 hours of inactivity. A host must support MCP App rendering and app-to-server calls. Verify the file picker, import, and chat handoff in your MCP host.
 
 ## Import Open-Meteo historical weather
 
-Ask Claude to open **Import Dataset** on **Open-Meteo**, or switch to that option in the widget. Search for a city or postal code and select a match, optionally narrowing by a two-letter country code such as `IR`. You can also enter latitude and longitude and give the site a label. Choose the inclusive dates, frequency, variables, time zone for date boundaries, and units. **Preview weather** fetches the data and shows sample rows. **Import weather dataset** registers the exact previewed snapshot. **Analyze in chat** hands its ID to Claude.
+Ask your host to open **Import Dataset** on **Open-Meteo**, or switch to that option in the widget. Search for a city or postal code and select a match, optionally narrowing by a two-letter country code such as `IR`. You can also enter latitude and longitude and give the site a label. Choose the inclusive dates, frequency, variables, time zone for date boundaries, and units. **Preview weather** fetches the data and shows sample rows. **Import weather dataset** registers the exact previewed snapshot. **Analyze in chat** shares its ID with the conversation.
 
 ### Input examples
 
-| What to ask Claude | Inputs to use in the widget | Example analysis |
+| What to ask | Inputs to use in the widget | Example analysis |
 | --- | --- | --- |
 | “Compare daily temperatures in Tehran and Tabriz in 2024 and 2025.” | Search `Tehran` and `Tabriz`, country `IR`. Choose 2024-01-01 through 2025-12-31, daily, mean and maximum temperature, local dates, °C. | Compare seasonal curves and rank weeks by average daily maximum temperature. |
 | “Show how Berlin's temperature and wind change over the day in July 2025.” | Add coordinates `52.52, 13.405`, label Berlin. Choose 2025-07-01 through 2025-07-31, hourly, temperature and wind speed, UTC boundaries, °C and km/h. | Plot hourly profiles and flag unusual wind or temperature values. |
@@ -325,7 +327,7 @@ See the [complete tool reference](examples/tools.md) for arguments, methods, ret
 ## Development
 
 - Start Vite with `npm --prefix frontend run dev`. It serves the React source. A standalone visit shows a host prompt because data and tool calls require an MCP Apps bridge.
-- To iterate on the embedded view, run `npm --prefix frontend run build` then `python -m scripts.test_host`. Open the loopback address in a browser and use `?app=import`, `?app=statistics`, `?app=anomalies`, `?app=forecasting`, or the default Explorer. Append `&dark=1` on a query URL to exercise dark theme. For automatic rebuilds, enter `frontend/` and run `npm exec -- vite build --watch`. The harness starts a fresh stdio server per request and reads the latest bundle. Claude Desktop requires a full restart after rebuilding.
+- To iterate on the embedded view, run `npm --prefix frontend run build` then `python -m scripts.test_host`. Open the loopback address in a browser and use `?app=import`, `?app=statistics`, `?app=anomalies`, `?app=forecasting`, or the default Explorer. Append `&dark=1` on a query URL to exercise dark theme. For automatic rebuilds, enter `frontend/` and run `npm exec -- vite build --watch`. The harness starts a fresh stdio server per request and reads the latest bundle. Reconnect or restart your host if it has cached the previous bundle.
 - Add a calculation to `server/analytics/` and return a numeric summary plus one or more data frames. Use `Toolbox._analysis` to persist them in `server/tools.py`. Add the typed method name to `TOOLS` and its result kind to the appropriate `APP_KINDS` set.
 - Extend the matching React view in `frontend/src/`. Share chart, table, and selection components via `components.tsx`. Call the backend through `mcp.ts`. Preserve the compact model-facing outputs and chart budgets.
 - Run `python -m pytest -q`, `npm --prefix frontend run build`, and `npm --prefix frontend test`. Use the host logs for stdio failures and the browser console for UI failures. Print diagnostics to stderr in the server.
@@ -334,12 +336,12 @@ See the [complete tool reference](examples/tools.md) for arguments, methods, ret
 
 | Symptom | Check |
 | --- | --- |
-| Connector missing | Validate the JSON, check that the launch executable and script are absolute, and fully quit and restart Claude. Verify that the desktop app or organization allows local MCP servers. |
-| Server disconnects | For Docker, check that the Compose service is running, then reopen Claude Desktop. Read `mcp.log` and `mcp-server-time-series-toolbox.log` under `~/Library/Logs/Claude` on macOS or `%APPDATA%\Claude\logs` on Windows. |
+| Connector missing | Validate the JSON, check that the launch executable and script are absolute, and restart the host. Verify that the host allows local stdio servers. |
+| Server disconnects | For Docker, check that the Compose service is running, then reconnect the MCP host. For Claude Desktop, read `mcp.log` and `mcp-server-time-series-toolbox.log` under `~/Library/Logs/Claude` on macOS or `%APPDATA%\Claude\logs` on Windows. |
 | `ModuleNotFoundError` or `libomp.dylib` error | Run `uv sync --locked` and check the interpreter in the config. Install the system OpenMP runtime or generate the macOS fragment with `--bundled-openmp`. |
 | Docker cannot reach a package registry or Open-Meteo | Check Docker's HTTPS access and its configured proxy. |
 | Frontend build fails | Confirm Node meets the version requirement, then run `npm --prefix frontend ci` and `npm --prefix frontend run build`. Vite emits a self-contained `frontend/dist/index.html`. |
-| Tools work but app does not open | Make sure the UI bundle has been built and try a new Claude chat after restarting. Hosts without MCP Apps support can still use the analytical tools and `get_result`. |
+| Tools work but app does not open | Make sure the UI bundle has been built and try a new conversation after restarting the host. Hosts without MCP Apps support can still use the analytical tools and `get_result`. |
 | App tool call fails | Read the in-app error. Check the selection, exact version ID, server logs, and host tool permissions. Try a shorter date range and wider bins for an expensive run. |
 | Feedback saved without a new turn | Use the prompt shown by the app. A context update alone is generally deferred until a user message. [Standard context update behavior](https://apps.extensions.modelcontextprotocol.io/api/interfaces/app.McpUiUpdateModelContextRequest.html) |
 | Series irregular, missing, or duplicated | Inspect `check_data_quality` by group. Resample to the intended cadence, then check whether the resulting bins contain enough data. For backtesting, prefer complete ranges or defensible causal fills. |
@@ -351,7 +353,7 @@ See the [complete tool reference](examples/tools.md) for arguments, methods, ret
 - ACF, PACF, STL, stationarity tests, most temporal anomaly methods, PELT, and forecasting require regular cadence. A fully empty resampling bin stays missing. Fixed-grid kW integration assumes a sample represents the interval beginning at its timestamp. It applies the declared source duration and rejects duplicates and off-grid times. `min_coverage=1.0` leaves incomplete bins missing. A lower threshold measures energy over observed intervals without extrapolating the gaps.
 - Forecasting is single target. LightGBM can use externally supplied future covariates for one forecast, or covariates attested as known at each origin in backtesting. Statistical intervals come from StatsForecast when valid bounds exist. LightGBM provides point forecasts.
 - The validation runner fits models only on each chronological training prefix and uses identical test windows. Its MASE denominator comes from each fold's seasonal training error. It rejects versions derived with whole-series standardization, interpolation, backward fill, value-dependent filtering, or retrospective anomaly feedback. Causal transformations and fixed aggregation can be used when the prediction task targets the transformed series. External preprocessing done before registration and an analyst's choice of thresholds or time ranges require separate judgment.
-- Anomaly scores are method-specific. A flag is a prompt for review. Review classifications tell Claude which points may be masked or replaced while retaining genuine events.
+- Anomaly scores are method-specific. A flag is a prompt for review. Review classifications tell the model which points may be masked or replaced while retaining genuine events.
 - The local engine loads Parquet snapshots into memory. Single-series analytical methods are capped at 100,000 rows. App charts have display limits. Time-series downsampling preserves endpoints, representative gaps, and bucket extremes. For exact values use `get_data`, `get_result`, or the Anomaly Inspector's exact neighborhood view.
 - Numeric summaries and tool outputs can enter the chosen host's conversation. The local storage boundary does not control how that host stores conversation content. Host-specific UI and chat continuation behavior require checking on the target machine.
 

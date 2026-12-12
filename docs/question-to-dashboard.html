@@ -1615,16 +1615,18 @@ html:where([data-visualize-live]) > body {
 }
 
 html>body{padding:0}</style>
-<style>:root{color-scheme:dark;--background:#102730;--foreground:#f9f6ec;--muted-foreground:#b2c7c8;--border:#34515a;--viz-series-1:#9ee9c5;--mint:#9ee9c5;--muted:#203b45;--primary:#9ee9c5;--primary-foreground:#102730;--card:#19353e;--card-foreground:#f9f6ec}
+<style>
+:root{color-scheme:light;--background:#f7f8f4;--foreground:#152e3b;--muted-foreground:#48616b;--border:#cbd8d4;--mint:#075c53;--card:#fff;--active-row:#dfede6;--trace-ink:#536e76;--observed:#192e3b;--seasonal:#9e5318;--residual:#6550a1}
+:root[data-theme="dark"]{color-scheme:dark;--background:#102730;--foreground:#f9f6ec;--muted-foreground:#b2c7c8;--border:#34515a;--mint:#9ee9c5;--card:#19353e;--active-row:#1d3d45;--trace-ink:#aac0c5;--observed:#f6eed8;--seasonal:#ffc390;--residual:#a6cafa}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#102730;color:var(--foreground)}
+html,body{margin:0;min-height:100%;background:var(--background);color:var(--foreground)}
 body{font:clamp(15px,1.13vw,21px)/1.43 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 #ts-tool-call-trace{max-width:1780px;margin:auto;padding:clamp(16px,2.2vw,36px) clamp(18px,3.2vw,62px) 24px}
 .masthead,nav,.wordmark,.trace-foot,.key{display:flex;align-items:center}
 .masthead{justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding-bottom:12px}
 .wordmark{gap:.6em;font-weight:600;letter-spacing:.015em}
 .logo{font:2em/.5 Georgia,serif;color:var(--mint)}
-nav{gap:.55em}button{font:inherit;cursor:pointer}
+nav{justify-content:flex-end;flex-wrap:wrap;gap:.55em}button{font:inherit;cursor:pointer}
 nav button{border:1px solid var(--border);color:var(--foreground);background:transparent;border-radius:6px;min-width:2.3em;padding:.23em .6em}
 nav button:hover:not(:disabled){border-color:var(--mint);color:var(--mint)}
 nav button:disabled{opacity:.35;cursor:default}
@@ -1642,16 +1644,16 @@ h1,h2,figure,figcaption,p,pre{margin:0}
 .lane-head>.text-small,.cap{font:500 .76em/1.2 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mint)}
 .lane-actors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));font-size:.77em;text-align:center;color:var(--muted-foreground)}
 .trace-row{border-bottom:1px solid var(--border);min-height:clamp(38px,5.6vh,61px)}
-.trace-row[data-active]{background:#1d3d45}
+.trace-row[data-active]{background:var(--active-row)}
 .control-cell .btn{width:100%;display:block;text-align:left;font-weight:500;font-family:inherit;font-size:.91em;line-height:1.28;min-height:2.5em;border:0;border-radius:0;background:transparent;color:var(--foreground);white-space:normal;padding:.3em .62em;cursor:pointer}
 .control-cell .btn:hover{color:var(--mint)}
 .control-cell .btn[aria-pressed=true]{background:transparent;color:var(--mint)}
 button:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
 .track{height:clamp(36px,5.5vh,59px);width:100%;display:block}
-.guide{stroke:var(--border);stroke-width:1}.trace-message{color:#aac0c5}.trace-row[data-active] .trace-message{color:var(--mint)}
+.guide{stroke:var(--border);stroke-width:1}.trace-message{color:var(--trace-ink)}.trace-row[data-active] .trace-message{color:var(--mint)}
 .mobile-route{display:none}.trace-foot{flex-wrap:wrap;gap:.3em 1.2em;margin-top:.7em}
 .key{gap:.4em}.shaft{width:1.6em;border-top:1.5px solid currentColor}.shaft.reply{border-top-style:dashed}
-.inspector{border:1px solid var(--border);border-radius:12px;background:#19353e;padding:clamp(16px,1.45vw,28px)}
+.inspector{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:clamp(16px,1.45vw,28px)}
 .inspector h2{font:500 clamp(1.4rem,1.9vw,2.1rem)/1.12 Georgia,serif;letter-spacing:-.015em;margin:.25em 0 .1em;color:var(--foreground)}
 #current-route{font-size:.85em}
 .detail{display:grid;gap:.85em;margin-top:.85em;border-top:1px solid var(--border);padding-top:.8em}
@@ -1663,16 +1665,60 @@ button:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
 figure{min-width:0}.chart-grid svg{display:block;width:100%;height:auto}
 figcaption{font-weight:600;font-size:.9em}.chart-grid text{font:10px ui-monospace,monospace;fill:var(--muted-foreground)}
 .grid{stroke:var(--border);stroke-width:1}.curve{stroke:var(--mint);stroke-width:1.8;stroke-linejoin:round}
-.curve.value{stroke:#f6eed8}.curve.seasonal{stroke:#ffc390}.curve.residual{stroke:#a6cafa}
+.curve.value{stroke:var(--observed)}.curve.seasonal{stroke:var(--seasonal)}.curve.residual{stroke:var(--residual)}
 @media(min-width:1050px) and (max-height:820px){.masthead{padding-bottom:7px}.title-block{margin:12px 0 14px}.title-block h1{font-size:clamp(30px,3vw,47px)}.detail{gap:.52em}.inspector{padding:14px 19px}.detail pre{line-height:1.14}}
 @media(max-width:1049px){.workspace{grid-template-columns:1fr}.inspector{min-height:0}#ts-tool-call-trace{max-width:850px}}
 @media(max-width:600px){.masthead{align-items:flex-start}.wordmark{font-size:.88em}.logo{display:none}nav{gap:.25em}nav button{min-width:2em}#full{font-size:.83em}.lane-head,.track{display:none}.trace-row{display:flex;align-items:baseline;gap:.4em;flex-wrap:wrap;padding:.22em 0}.mobile-route{display:block;font-size:.8em;color:var(--muted-foreground);padding-left:.55em}.key{display:none}.chart-grid{grid-template-columns:1fr 1fr}.control-cell .btn{min-height:2em}.title-block h1{font-size:2rem}}
-.actor small{display:block;font-size:inherit;color:var(--muted-foreground)} .wordmark{color:inherit;text-decoration:none}</style></head><body><section id="ts-tool-call-trace" aria-label="AirPassengers question-to-widget sequence diagram">
+.actor small{display:block;font-size:inherit;color:var(--muted-foreground)} .wordmark{color:inherit;text-decoration:none}</style><script>
+(() => {
+  const key = "time-series-toolbox-theme";
+  const darkMode = window.matchMedia("(prefers-color-scheme: dark)");
+  let preference;
+  try {
+    preference = localStorage.getItem(key);
+  } catch {
+    // The page still supports a theme switch if storage is unavailable.
+  }
+  if (preference !== "light" && preference !== "dark") preference = null;
+  const root = document.documentElement;
+  const current = () => preference ?? (darkMode.matches ? "dark" : "light");
+
+  function apply() {
+    const theme = current();
+    const changed = root.dataset.theme !== theme;
+    root.dataset.theme = theme;
+    for (const button of document.querySelectorAll("[data-theme-toggle]")) {
+      button.setAttribute("aria-pressed", String(theme === "dark"));
+    }
+    if (changed) document.dispatchEvent(new Event("toolbox-theme-change"));
+  }
+
+  document.addEventListener("DOMContentLoaded", apply, {once: true});
+  document.addEventListener("click", event => {
+    if (!(event.target instanceof Element) || !event.target.closest("[data-theme-toggle]")) return;
+    preference = current() === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem(key, preference);
+    } catch {
+      // Keep the selection for this visit.
+    }
+    apply();
+  });
+  darkMode.addEventListener("change", apply);
+  window.addEventListener("storage", event => {
+    if (event.key !== key) return;
+    preference = event.newValue === "light" || event.newValue === "dark" ? event.newValue : null;
+    apply();
+  });
+  apply();
+})();
+</script></head><body><section id="ts-tool-call-trace" aria-label="AirPassengers question-to-widget sequence diagram">
   
   <header class="masthead"><a class="wordmark" href="./index.html"><span class="logo" aria-hidden="true">∿</span> Time Series Toolbox</a><nav aria-label="Playback">
 <button type="button" id="prev" aria-label="Previous step" title="Previous step (Left arrow)">←</button>
 <span id="counter" aria-live="off">1 / 8</span>
 <button type="button" id="next" aria-label="Next step" title="Next step (Right arrow)">→</button>
+<button type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
 <button type="button" id="full" aria-pressed="false">Full screen</button></nav></header>
 <header class="title-block"><h1>From a question to a dashboard</h1>
 <p class="trace-question">“Show the trend and seasonality in my AirPassengers data.”</p>
@@ -1680,9 +1726,9 @@ figcaption{font-weight:600;font-size:.9em}.chart-grid text{font:10px ui-monospac
 <div class="workspace"><div class="sequence"><div class="lane-head" aria-hidden="true">
     <span class="text-small text-muted">Tool-call sequence</span>
     <div class="lane-actors text-small">
-      <span class="actor">Claude<small>Model</small></span>
+      <span class="actor">Language<small>model</small></span>
       <span class="actor">Statistics<small>Widget</small></span>
-      <span class="actor">Claude Desktop<small>Host</small></span>
+      <span class="actor">MCP<small>host</small></span>
       <span class="actor">Toolbox<small>MCP server</small></span>
       <span class="actor">Local<small>Storage</small></span>
     </div>
@@ -1715,30 +1761,30 @@ figcaption{font-weight:600;font-size:.9em}.chart-grid text{font:10px ui-monospac
     return output;
   }
   const call = (name, params) => 'tools/call  ' + name + String.fromCharCode(10) + json(params);
-  const who = ['Claude','Widget','Desktop','Python','Storage'];
+  const who = ['Model','Widget','MCP host','Toolbox MCP server','Local storage'];
   // Paths include the host whenever it relays a call or reply.
   const events = [
-    {title:'Request a decomposition', short:'Claude (model) → Claude Desktop → Toolbox MCP server', paths:[[0,2,3]], details:[
+    {title:'Request a decomposition', short:'Model → MCP host → Toolbox MCP server', paths:[[0,2,3]], details:[
       ['Tool request',call('decompose_series',args),'code'],
-      ['Input the server reads','Claude selects STL with a 12-month period. Claude Desktop sends the MCP request. The Toolbox MCP server reads the original registered version, checks for a complete, regular series and fits robust STL.']]},
+      ['Input the server reads','The model selects STL with a 12-month period. the MCP host sends the MCP request. The Toolbox MCP server reads the original registered version, checks for a complete, regular series and fits robust STL.']]},
     {title:'Save the computed result',short:'Toolbox MCP server → Parquet and SQLite',paths:[[3,4]], details:[
       ['Parquet · one new file','results/'+rid+'-series.parquet'+String.fromCharCode(10,10)+'144 rows × 5 columns'+String.fromCharCode(10)+'timestamp, value, trend, seasonal, residual','code'],
       ['SQLite · one new results row','The result_id links to the dataset and input version. The row records the type, period, robust setting, variable, selection, summary, creation time and table metadata (path, columns and row count). The server writes Parquet first, then commits the SQLite row.']]},
-    {title:'Return the analysis summary', short:'Toolbox MCP server → Claude Desktop → Claude (model)',paths:[[3,2,0]],replies:[0],details:[
-      ['Tool result received by Claude',json(result),'code'],
-      ['What Claude can do with it','The series count is 144. The five columns of observations stay in Parquet. Claude can pass this result_id to an app opener, or call get_result with table “series” to read exact rows.']]},
-    {title:'Open the Statistics dashboard', short:'Claude (model) ⇄ Claude Desktop ⇄ Toolbox MCP server',paths:[[0,2,3],[3,2,0]],replies:[1],details:[
+    {title:'Return the analysis summary', short:'Toolbox MCP server → MCP host → Model',paths:[[3,2,0]],replies:[0],details:[
+      ['Tool result received by the model',json(result),'code'],
+      ['What the model can do with it','The series count is 144. The five columns of observations stay in Parquet. The model can pass this result_id to an app opener, or call get_result with table “series” to read exact rows.']]},
+    {title:'Open the Statistics dashboard', short:'Model ⇄ MCP host ⇄ Toolbox MCP server',paths:[[0,2,3],[3,2,0]],replies:[1],details:[
       ['Tool request',call('open_statistics',{result_id:rid}),'code'],
-      ['Launch data returned through Claude Desktop',json(launch),'code'],
+      ['Launch data returned through MCP host',json(launch),'code'],
       ['Storage','The Toolbox MCP server reads the saved result and checks that the Statistics dashboard supports STL. The launch reuses the existing result_id.']]},
-    {title:'Read the app HTML', short:'Claude Desktop ⇄ Toolbox MCP server',paths:[[2,3],[3,2]],replies:[1],details:[
+    {title:'Read the app HTML', short:'MCP host ⇄ Toolbox MCP server',paths:[[2,3],[3,2]],replies:[1],details:[
       ['Resource request','resources/read'+String.fromCharCode(10)+json({uri}),'code'],
-      ['Resource returned to Claude Desktop','text/html;profile=mcp-app'+String.fromCharCode(10)+'1,916,408 bytes of bundled HTML in this build','code'],
-      ['Where the address comes from','The open_statistics tool definition advertises this URI in _meta.ui.resourceUri. Claude Desktop can fetch the bundle early or reuse a cached copy. The bundle supplies the interface code.']]},
-    {title:'Mount the widget in chat', short:'Claude Desktop → Statistics widget',paths:[[2,1]],details:[
-      ['Claude Desktop hosts the view','Claude Desktop mounts a sandboxed iframe. The widget initializes a JSON-RPC bridge over postMessage. The host sends the opener result through ui/notifications/tool-result.'],
+      ['Resource returned to MCP host','text/html;profile=mcp-app'+String.fromCharCode(10)+'1,916,408 bytes of bundled HTML in this build','code'],
+      ['Where the address comes from','The open_statistics tool definition advertises this URI in _meta.ui.resourceUri. the MCP host can fetch the bundle early or reuse a cached copy. The bundle supplies the interface code.']]},
+    {title:'Mount the widget in chat', short:'MCP host → Statistics widget',paths:[[2,1]],details:[
+      ['MCP host hosts the view','The MCP host mounts a sandboxed iframe. The widget initializes a JSON-RPC bridge over postMessage. The host sends the opener result through ui/notifications/tool-result.'],
       ['Launch fields used by the view',json({app:launch.app,result_id:rid}),'code']]},
-    {title:'Fetch the chart rows',short:'Statistics widget ⇄ Claude Desktop ⇄ Toolbox MCP server',paths:[[1,2,3],[3,2,1]],replies:[1],details:[
+    {title:'Fetch the chart rows',short:'Statistics widget ⇄ MCP host ⇄ Toolbox MCP server',paths:[[1,2,3],[3,2,1]],replies:[1],details:[
       ['App-only tool request',call('app_payload',{result_id:rid}),'code'],
       ['Reply to the widget · first of 144 rows',json(firstRow),'code'],
       ['What the widget receives','The Toolbox MCP server reads the saved result and dataset controls. The payload includes the same result_id, parameters, summary, date range and tables.series.rows. All 144 rows fit the chart limit. The host routes this app-only reply to the widget.']]},

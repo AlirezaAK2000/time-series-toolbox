@@ -19,7 +19,7 @@ export function Importer({ initial }: {initial: ImportLaunch}) {
         dataset_id: data.dataset_id, version_id: data.version_id, rows: data.rows,
         timestamp_column: data.timestamp_column, numerical: data.numerical, groups: data.groups, units: data.units,
       }, prompt);
-      setStatus(sent ? "Sent the dataset ID to Claude." : `Paste into chat: ${prompt}`);
+      setStatus(sent ? "Shared the dataset ID in the conversation." : `Paste into chat: ${prompt}`);
     } finally {setSending(false);}
   };
   if (result) return <>

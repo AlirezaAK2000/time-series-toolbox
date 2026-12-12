@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import type { Data, Layout } from "plotly.js";
+import type { Data, Layout, ScatterData } from "plotly.js";
 import { Chart, Table, line, number } from "../src/components";
 import type { Row } from "../src/types";
 import examples from "./air-passengers.json";
@@ -42,7 +42,29 @@ const dark = "#192e3b";
 const pink = "#a43763";
 const plum = "#6550a1";
 const rust = "#9e5318";
-const grid = "#e3e9e9";
+const darkTraceColors: Record<string, string> = {
+  [teal]: "#83dfc3", [dark]: "#e2edf2", [pink]: "#ff90b6", [plum]: "#c7b2ff", [rust]: "#ffbd88",
+};
+
+function subscribeTheme(listener: () => void) {
+  document.addEventListener("toolbox-theme-change", listener);
+  return () => document.removeEventListener("toolbox-theme-change", listener);
+}
+
+function getTheme() {
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+
+function darkTrace(trace: Data): Data {
+  const scatter = trace as Partial<ScatterData>;
+  const line = scatter.line?.color;
+  const marker = scatter.marker?.color;
+  return {
+    ...scatter,
+    ...(typeof line === "string" && {line: {...scatter.line, color: darkTraceColors[line] ?? line}}),
+    ...(typeof marker === "string" && {marker: {...scatter.marker, color: darkTraceColors[marker] ?? marker}}),
+  } as Data;
+}
 const formatMonth = (stamp: unknown) => String(stamp).slice(0, 7);
 const link = (id: Widget) => "./air-passengers/index.html?widget=" + id;
 
@@ -50,16 +72,18 @@ function Plot({ title, traces, preview = false, unit = UNIT, height, onPoint }: 
   title: string; traces: Data[]; preview?: boolean; unit?: string; height?: number;
   onPoint?: (id: string) => void;
 }) {
+  const theme = useSyncExternalStore(subscribeTheme, getTheme);
+  const grid = theme === "dark" ? "#345057" : "#e3e9e9";
   const axis = { gridcolor: grid, zerolinecolor: grid, automargin: true };
   const layout: Partial<Layout> = {
-    font: { color: "#425762", family: "system-ui, sans-serif", size: preview ? 10 : 12 },
+    font: { color: theme === "dark" ? "#c6d9dc" : "#425762", family: "system-ui, sans-serif", size: preview ? 10 : 12 },
     margin: preview ? {t: 8, b: 28, l: 34, r: 10} : {t: 12, b: 40, l: 52, r: 20},
     xaxis: axis,
     yaxis: { ...axis, ...(preview || !unit ? {} : { title: { text: unit } }) },
     showlegend: traces.length > 1,
     legend: { orientation: "h", x: 0, y: 1.11 },
   };
-  return <Chart title={title} theme="light" traces={traces} revision={title}
+  return <Chart title={title} theme={theme} traces={theme === "dark" ? traces.map(darkTrace) : traces} revision={title}
     height={height ?? (preview ? 155 : 312)} layout={layout} onPoint={onPoint} />;
 }
 
@@ -88,7 +112,7 @@ function Trace({ run, tool, children }: {run: Replay; tool: string; children?: R
       <li><strong><code>{tool}</code></strong> opens the widget with that ID. The host can fetch the associated HTML resource separately.
         <div className="payloads"><div><h4>Arguments</h4><Code value={{result_id: run.reply.result_id}}/></div><div><h4>Launch payload</h4><Code value={run.launch}/></div></div>
       </li>
-      <li><strong><code>app_payload</code></strong> loads the chart tables for the same ID. The widget receives the rows through Claude Desktop.
+      <li><strong><code>app_payload</code></strong> loads the chart tables for the same ID. The widget receives the rows through the MCP host.
         <Code value={{result_id: run.reply.result_id, tables: Object.fromEntries(Object.entries(run.tables).map(([key, values]) => [key, values.length]))}}/>
       </li>
       {children}
