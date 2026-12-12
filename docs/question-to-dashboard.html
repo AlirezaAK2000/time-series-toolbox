@@ -1661,6 +1661,16 @@ button:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
 .detail p,.detail pre{font-size:.91em;line-height:1.4;overflow-wrap:anywhere}
 .detail pre,.detail code{background:transparent;color:var(--foreground);border:0;padding:0}
 .detail pre{white-space:pre-wrap}.detail pre code{font:normal .88em/1.32 ui-monospace,Menlo,monospace;white-space:inherit;overflow-wrap:anywhere}
+.field-guide {display:grid;grid-template-columns:minmax(0, .74fr) minmax(0, 1.65fr);gap:.45em .7em;margin:0;font-size:.84em}
+.field-guide dt,.field-guide dd {margin:0;line-height:1.42;overflow-wrap:anywhere}
+.field-guide dt code {color:var(--mint);font-size:.92em}
+.field-guide dd {color:var(--foreground)}
+.payload {border-top:1px solid var(--border);padding-top:.55em;font-size:.9em}
+.payload summary {cursor:pointer;color:var(--mint);font-weight:600}
+.payload section {margin:.75em 0 0}
+.step-sources {margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.22em 1em;font-size:.79em}
+.step-sources a {color:var(--mint);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:600px){.field-guide{grid-template-columns:1fr;gap:.15em}.field-guide dd+dt{margin-top:.45em}}
 .chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75em}
 figure{min-width:0}.chart-grid svg{display:block;width:100%;height:auto}
 figcaption{font-weight:600;font-size:.9em}.chart-grid text{font:10px ui-monospace,monospace;fill:var(--muted-foreground)}
@@ -1738,7 +1748,7 @@ figcaption{font-weight:600;font-size:.9em}.chart-grid text{font:10px ui-monospac
   </div><article class="inspector"><div class="cap" id="step-label">Step 01</div><h2 id="current-title"></h2><p id="current-route"></p>
 <div class="detail" id="ts-trace-payload" aria-live="polite"></div></article></div>
 </section>
-<template id="charts"><div class="chart-note">Statistical Analysis Dashboard · robust STL · 12-month period</div><div class="chart-grid"><figure><figcaption>Observed</figcaption><svg viewBox="0 0 256 82" role="img" aria-label="Observed, January 1949 to December 1960, thousands of passengers"><line class="grid" x1="31" x2="251" y1="64.0" y2="64.0"/><text x="27" y="67.2" text-anchor="end">100</text><line class="grid" x1="31" x2="251" y1="6.0" y2="6.0"/><text x="27" y="9.2" text-anchor="end">650</text><polyline fill="none" class="curve value" points="31.00,62.73 32.54,62.10 34.08,60.63 35.62,60.94 37.15,61.79 38.69,60.31 40.23,58.94 41.77,58.94 43.31,60.20 44.85,62.00 46.38,63.58 47.92,62.10 49.46,62.42 51.00,61.26 52.54,59.68 54.08,60.31 55.62,61.36 57.15,58.83 58.69,56.62 60.23,56.62 61.77,57.88 63.31,60.52 64.85,62.52 66.38,59.78 67.92,59.25 69.46,58.73 71.00,55.77 72.54,57.36 74.08,56.41 75.62,55.77 77.15,53.56 78.69,53.56 80.23,55.14 81.77,57.46 83.31,59.15 84.85,57.04 86.38,56.51 87.92,55.56 89.46,54.19 91.00,55.46 92.54,55.25 94.08,51.56 95.62,50.29 97.15,49.03 98.69,52.51 100.23,54.40 101.77,56.41 103.31,54.09 104.85,53.88 106.38,53.88 107.92,49.66 109.46,49.76 111.00,50.40 112.54,48.92 114.08,46.71 115.62,45.86 117.15,49.55 118.69,52.29 120.23,55.56 121.77,53.35 123.31,53.03 124.85,54.72 126.38,49.76 127.92,50.61 129.46,49.87 131.00,46.71 132.54,42.70 134.08,43.65 135.62,47.23 137.15,50.40 138.69,53.14 140.23,50.40 141.77,49.03 143.31,49.97 144.85,46.39 146.38,46.18 147.92,46.07 149.46,41.33 151.00,36.16 152.54,37.95 154.08,41.64 155.62,45.65 157.15,49.55 158.69,45.23 160.23,44.60 161.77,45.33 163.31,41.12 164.85,41.54 166.38,41.01 167.92,35.11 169.46,30.99 171.00,31.84 172.54,37.11 174.08,42.28 175.62,45.97 177.15,42.28 178.69,41.33 180.23,42.80 181.77,37.00 183.31,37.85 184.85,37.11 186.38,30.04 187.92,25.51 189.46,25.30 191.00,31.94 192.54,37.95 194.08,42.38 195.62,39.11 197.15,38.69 198.69,41.01 200.23,36.37 201.77,37.85 203.31,36.27 204.85,28.67 206.38,22.77 207.92,21.29 209.46,31.94 211.00,36.69 212.54,41.85 214.08,39.01 215.62,36.58 217.15,38.48 218.69,31.73 220.23,32.79 221.77,30.25 223.31,24.77 224.85,16.76 226.38,15.60 227.92,25.72 229.46,31.63 231.00,36.37 232.54,31.84 234.08,30.57 235.62,33.31 237.15,30.36 238.69,25.93 240.23,24.77 241.77,18.13 243.31,8.95 244.85,10.64 246.38,20.97 247.92,25.93 249.46,33.42 251.00,28.99"/><text x="31" y="80">1949</text><text x="251" y="80" text-anchor="end">1960</text></svg></figure><figure><figcaption>Trend</figcaption><svg viewBox="0 0 256 82" role="img" aria-label="Trend, January 1949 to December 1960, thousands of passengers"><line class="grid" x1="31" x2="251" y1="64.0" y2="64.0"/><text x="27" y="67.2" text-anchor="end">100</text><line class="grid" x1="31" x2="251" y1="6.0" y2="6.0"/><text x="27" y="9.2" text-anchor="end">550</text><polyline fill="none" class="curve trend" points="31.00,61.09 32.54,61.00 34.08,60.91 35.62,60.81 37.15,60.72 38.69,60.62 40.23,60.52 41.77,60.42 43.31,60.32 44.85,60.22 46.38,60.11 47.92,60.01 49.46,59.86 51.00,59.71 52.54,59.53 54.08,59.34 55.62,59.13 57.15,58.90 58.69,58.65 60.23,58.37 61.77,58.08 63.31,57.78 64.85,57.49 66.38,57.21 67.92,56.93 69.46,56.64 71.00,56.34 72.54,56.04 74.08,55.73 75.62,55.41 77.15,55.10 78.69,54.79 80.23,54.49 81.77,54.20 83.31,53.90 84.85,53.59 86.38,53.28 87.92,52.96 89.46,52.63 91.00,52.31 92.54,51.99 94.08,51.68 95.62,51.38 97.15,51.08 98.69,50.78 100.23,50.50 101.77,50.24 103.31,49.99 104.85,49.74 106.38,49.49 107.92,49.26 109.46,49.04 111.00,48.83 112.54,48.64 114.08,48.46 115.62,48.28 117.15,48.09 118.69,47.90 120.23,47.69 121.77,47.48 123.31,47.27 124.85,47.04 126.38,46.79 127.92,46.53 129.46,46.24 131.00,45.93 132.54,45.60 134.08,45.23 135.62,44.84 137.15,44.43 138.69,44.00 140.23,43.55 141.77,43.09 143.31,42.61 144.85,42.12 146.38,41.61 147.92,41.09 149.46,40.56 151.00,40.03 152.54,39.51 154.08,38.99 155.62,38.47 157.15,37.96 158.69,37.47 160.23,36.99 161.77,36.54 163.31,36.10 164.85,35.67 166.38,35.26 167.92,34.86 169.46,34.46 171.00,34.08 172.54,33.70 174.08,33.32 175.62,32.93 177.15,32.53 178.69,32.12 180.23,31.70 181.77,31.28 183.31,30.87 184.85,30.49 186.38,30.12 187.92,29.77 189.46,29.44 191.00,29.12 192.54,28.84 194.08,28.58 195.62,28.36 197.15,28.15 198.69,27.96 200.23,27.78 201.77,27.61 203.31,27.44 204.85,27.25 206.38,27.05 207.92,26.82 209.46,26.56 211.00,26.25 212.54,25.90 214.08,25.51 215.62,25.08 217.15,24.62 218.69,24.13 220.23,23.62 221.77,23.07 223.31,22.49 224.85,21.90 226.38,21.31 227.92,20.71 229.46,20.11 231.00,19.50 232.54,18.90 234.08,18.30 235.62,17.74 237.15,17.19 238.69,16.65 240.23,16.10 241.77,15.56 243.31,15.02 244.85,14.48 246.38,13.94 247.92,13.41 249.46,12.88 251.00,12.35"/><text x="31" y="80">1949</text><text x="251" y="80" text-anchor="end">1960</text></svg></figure><figure><figcaption>Seasonal</figcaption><svg viewBox="0 0 256 82" role="img" aria-label="Seasonal, January 1949 to December 1960, thousands of passengers"><line class="grid" x1="31" x2="251" y1="64.0" y2="64.0"/><text x="27" y="67.2" text-anchor="end">-110</text><line class="grid" x1="31" x2="251" y1="40.37037037037037" y2="40.37037037037037"/><text x="27" y="43.57037037037037" text-anchor="end">0</text><line class="grid" x1="31" x2="251" y1="6.0" y2="6.0"/><text x="27" y="9.2" text-anchor="end">160</text><polyline fill="none" class="curve seasonal" points="31.00,42.77 32.54,41.31 34.08,38.53 35.62,39.40 37.15,41.84 38.69,38.78 40.23,35.71 41.77,36.15 43.31,38.34 44.85,42.81 46.38,46.14 47.92,42.65 49.46,42.90 51.00,41.66 52.54,38.76 54.08,40.15 55.62,42.09 57.15,37.95 58.69,34.67 60.23,34.72 61.77,38.28 63.31,43.05 64.85,46.97 66.38,43.19 67.92,43.10 69.46,42.07 71.00,39.00 72.54,40.89 74.08,42.27 75.62,37.12 77.15,33.55 78.69,33.26 80.23,38.19 81.77,43.32 83.31,47.88 84.85,43.81 86.38,43.27 87.92,42.55 89.46,39.23 91.00,41.52 92.54,42.35 94.08,36.27 95.62,32.34 97.15,31.80 98.69,38.10 100.23,43.53 101.77,48.70 103.31,44.47 104.85,43.86 106.38,43.85 107.92,39.63 109.46,41.81 111.00,41.96 112.54,35.29 114.08,30.25 115.62,30.41 117.15,37.89 118.69,44.00 120.23,50.05 121.77,45.35 123.31,44.49 124.85,45.40 126.38,40.10 127.92,41.93 129.46,41.67 131.00,34.17 132.54,27.50 134.08,28.95 135.62,37.34 137.15,44.80 138.69,51.93 140.23,46.35 141.77,45.32 143.31,47.13 144.85,40.42 146.38,41.84 147.92,41.53 149.46,32.68 151.00,24.64 152.54,26.94 154.08,36.79 155.62,45.73 157.15,53.64 158.69,47.32 160.23,46.17 161.77,48.95 163.31,41.32 164.85,41.95 166.38,41.59 167.92,31.31 169.46,21.94 171.00,23.80 172.54,36.60 174.08,46.33 175.62,55.17 177.15,48.33 178.69,47.23 180.23,50.88 181.77,42.53 183.31,42.46 184.85,41.16 186.38,30.25 187.92,19.56 189.46,19.87 191.00,36.36 192.54,46.84 194.08,56.59 195.62,50.06 197.15,47.99 198.69,52.42 200.23,44.87 201.77,42.36 203.31,40.73 204.85,29.53 206.38,16.65 207.92,16.01 209.46,36.07 211.00,47.05 212.54,58.45 214.08,51.69 215.62,48.64 217.15,53.94 218.69,47.15 220.23,42.35 221.77,40.32 223.31,28.79 224.85,13.65 226.38,12.20 227.92,35.90 229.46,47.21 231.00,60.41 232.54,53.40 234.08,49.23 235.62,55.37 237.15,49.49 238.69,42.34 240.23,39.87 241.77,28.06 243.31,10.61 244.85,8.52 246.38,35.67 247.92,47.36 249.46,62.41 251.00,55.12"/><text x="31" y="80">1949</text><text x="251" y="80" text-anchor="end">1960</text></svg></figure><figure><figcaption>Residual</figcaption><svg viewBox="0 0 256 82" role="img" aria-label="Residual, January 1949 to December 1960, thousands of passengers"><line class="grid" x1="31" x2="251" y1="64.0" y2="64.0"/><text x="27" y="67.2" text-anchor="end">-30</text><line class="grid" x1="31" x2="251" y1="35.0" y2="35.0"/><text x="27" y="38.2" text-anchor="end">0</text><line class="grid" x1="31" x2="251" y1="6.0" y2="6.0"/><text x="27" y="9.2" text-anchor="end">30</text><polyline fill="none" class="curve residual" points="31.00,34.42 32.54,35.89 34.08,35.55 35.62,35.25 37.15,32.72 38.69,33.69 40.23,35.65 41.77,34.41 43.31,36.95 44.85,34.02 46.38,34.34 47.92,37.30 49.46,40.14 51.00,36.27 52.54,36.13 54.08,37.08 55.62,39.62 57.15,36.76 58.69,33.12 60.23,34.99 61.77,32.76 63.31,37.65 64.85,40.58 66.38,34.57 67.92,32.29 69.46,34.23 71.00,23.18 72.54,31.45 74.08,18.89 75.62,38.63 77.15,36.79 78.69,40.38 80.23,34.93 81.77,35.34 83.31,32.54 84.85,33.81 86.38,33.77 87.92,30.67 89.46,35.51 91.00,39.23 92.54,35.91 94.08,31.79 95.62,40.11 97.15,33.20 98.69,38.97 100.23,34.05 101.77,31.08 103.31,30.76 104.85,33.43 106.38,35.33 107.92,17.43 109.46,10.23 111.00,16.92 112.54,34.81 114.08,38.58 115.62,31.47 117.15,33.02 118.69,32.14 120.23,36.39 121.77,38.85 123.31,41.44 124.85,54.55 126.38,34.79 127.92,36.28 129.46,32.81 131.00,39.88 132.54,35.69 134.08,40.62 135.62,38.66 137.15,37.20 138.69,33.45 140.23,36.74 141.77,32.25 143.31,36.42 144.85,37.48 146.38,33.00 147.92,37.31 149.46,37.57 151.00,30.32 152.54,40.35 154.08,33.80 155.62,34.16 157.15,38.12 158.69,30.64 160.23,33.56 161.77,31.26 163.31,30.23 164.85,34.44 166.38,34.33 167.92,29.49 169.46,36.87 171.00,39.14 172.54,32.75 174.08,39.15 175.62,36.13 177.15,36.09 178.69,35.40 180.23,35.65 181.77,23.25 183.31,34.32 184.85,36.31 186.38,23.35 187.92,32.51 189.46,31.74 191.00,20.77 192.54,30.86 194.08,29.46 195.62,30.59 197.15,37.59 198.69,40.35 200.23,33.10 201.77,59.21 203.31,53.35 204.85,35.54 206.38,40.90 207.92,31.94 209.46,41.33 211.00,37.70 212.54,36.36 214.08,43.60 215.62,38.33 217.15,35.38 218.69,7.72 220.23,42.85 221.77,32.91 223.31,38.81 224.85,37.87 226.38,38.24 227.92,28.88 229.46,36.64 231.00,25.29 232.54,19.81 234.08,31.50 235.62,33.15 237.15,36.65 238.69,32.33 240.23,36.87 241.77,33.22 243.31,31.69 244.85,60.59 246.38,37.15 247.92,33.98 249.46,38.88 251.00,35.03"/><text x="31" y="80">1949</text><text x="251" y="80" text-anchor="end">1960</text></svg></figure></div><p class="chart-note">Thousands of passengers per month. Each panel has its own vertical scale.</p></template><script>
+<template id="charts"><div class="chart-grid"><figure><figcaption>Observed</figcaption><svg viewBox="0 0 256 82" role="img" aria-label="Observed, January 1949 to December 1960, thousands of passengers"><line class="grid" x1="31" x2="251" y1="64.0" y2="64.0"/><text x="27" y="67.2" text-anchor="end">100</text><line class="grid" x1="31" x2="251" y1="6.0" y2="6.0"/><text x="27" y="9.2" text-anchor="end">650</text><polyline fill="none" class="curve value" points="31.00,62.73 32.54,62.10 34.08,60.63 35.62,60.94 37.15,61.79 38.69,60.31 40.23,58.94 41.77,58.94 43.31,60.20 44.85,62.00 46.38,63.58 47.92,62.10 49.46,62.42 51.00,61.26 52.54,59.68 54.08,60.31 55.62,61.36 57.15,58.83 58.69,56.62 60.23,56.62 61.77,57.88 63.31,60.52 64.85,62.52 66.38,59.78 67.92,59.25 69.46,58.73 71.00,55.77 72.54,57.36 74.08,56.41 75.62,55.77 77.15,53.56 78.69,53.56 80.23,55.14 81.77,57.46 83.31,59.15 84.85,57.04 86.38,56.51 87.92,55.56 89.46,54.19 91.00,55.46 92.54,55.25 94.08,51.56 95.62,50.29 97.15,49.03 98.69,52.51 100.23,54.40 101.77,56.41 103.31,54.09 104.85,53.88 106.38,53.88 107.92,49.66 109.46,49.76 111.00,50.40 112.54,48.92 114.08,46.71 115.62,45.86 117.15,49.55 118.69,52.29 120.23,55.56 121.77,53.35 123.31,53.03 124.85,54.72 126.38,49.76 127.92,50.61 129.46,49.87 131.00,46.71 132.54,42.70 134.08,43.65 135.62,47.23 137.15,50.40 138.69,53.14 140.23,50.40 141.77,49.03 143.31,49.97 144.85,46.39 146.38,46.18 147.92,46.07 149.46,41.33 151.00,36.16 152.54,37.95 154.08,41.64 155.62,45.65 157.15,49.55 158.69,45.23 160.23,44.60 161.77,45.33 163.31,41.12 164.85,41.54 166.38,41.01 167.92,35.11 169.46,30.99 171.00,31.84 172.54,37.11 174.08,42.28 175.62,45.97 177.15,42.28 178.69,41.33 180.23,42.80 181.77,37.00 183.31,37.85 184.85,37.11 186.38,30.04 187.92,25.51 189.46,25.30 191.00,31.94 192.54,37.95 194.08,42.38 195.62,39.11 197.15,38.69 198.69,41.01 200.23,36.37 201.77,37.85 203.31,36.27 204.85,28.67 206.38,22.77 207.92,21.29 209.46,31.94 211.00,36.69 212.54,41.85 214.08,39.01 215.62,36.58 217.15,38.48 218.69,31.73 220.23,32.79 221.77,30.25 223.31,24.77 224.85,16.76 226.38,15.60 227.92,25.72 229.46,31.63 231.00,36.37 232.54,31.84 234.08,30.57 235.62,33.31 237.15,30.36 238.69,25.93 240.23,24.77 241.77,18.13 243.31,8.95 244.85,10.64 246.38,20.97 247.92,25.93 249.46,33.42 251.00,28.99"/><text x="31" y="80">1949</text><text x="251" y="80" text-anchor="end">1960</text></svg></figure><figure><figcaption>Trend</figcaption><svg viewBox="0 0 256 82" role="img" aria-label="Trend, January 1949 to December 1960, thousands of passengers"><line class="grid" x1="31" x2="251" y1="64.0" y2="64.0"/><text x="27" y="67.2" text-anchor="end">100</text><line class="grid" x1="31" x2="251" y1="6.0" y2="6.0"/><text x="27" y="9.2" text-anchor="end">550</text><polyline fill="none" class="curve trend" points="31.00,61.09 32.54,61.00 34.08,60.91 35.62,60.81 37.15,60.72 38.69,60.62 40.23,60.52 41.77,60.42 43.31,60.32 44.85,60.22 46.38,60.11 47.92,60.01 49.46,59.86 51.00,59.71 52.54,59.53 54.08,59.34 55.62,59.13 57.15,58.90 58.69,58.65 60.23,58.37 61.77,58.08 63.31,57.78 64.85,57.49 66.38,57.21 67.92,56.93 69.46,56.64 71.00,56.34 72.54,56.04 74.08,55.73 75.62,55.41 77.15,55.10 78.69,54.79 80.23,54.49 81.77,54.20 83.31,53.90 84.85,53.59 86.38,53.28 87.92,52.96 89.46,52.63 91.00,52.31 92.54,51.99 94.08,51.68 95.62,51.38 97.15,51.08 98.69,50.78 100.23,50.50 101.77,50.24 103.31,49.99 104.85,49.74 106.38,49.49 107.92,49.26 109.46,49.04 111.00,48.83 112.54,48.64 114.08,48.46 115.62,48.28 117.15,48.09 118.69,47.90 120.23,47.69 121.77,47.48 123.31,47.27 124.85,47.04 126.38,46.79 127.92,46.53 129.46,46.24 131.00,45.93 132.54,45.60 134.08,45.23 135.62,44.84 137.15,44.43 138.69,44.00 140.23,43.55 141.77,43.09 143.31,42.61 144.85,42.12 146.38,41.61 147.92,41.09 149.46,40.56 151.00,40.03 152.54,39.51 154.08,38.99 155.62,38.47 157.15,37.96 158.69,37.47 160.23,36.99 161.77,36.54 163.31,36.10 164.85,35.67 166.38,35.26 167.92,34.86 169.46,34.46 171.00,34.08 172.54,33.70 174.08,33.32 175.62,32.93 177.15,32.53 178.69,32.12 180.23,31.70 181.77,31.28 183.31,30.87 184.85,30.49 186.38,30.12 187.92,29.77 189.46,29.44 191.00,29.12 192.54,28.84 194.08,28.58 195.62,28.36 197.15,28.15 198.69,27.96 200.23,27.78 201.77,27.61 203.31,27.44 204.85,27.25 206.38,27.05 207.92,26.82 209.46,26.56 211.00,26.25 212.54,25.90 214.08,25.51 215.62,25.08 217.15,24.62 218.69,24.13 220.23,23.62 221.77,23.07 223.31,22.49 224.85,21.90 226.38,21.31 227.92,20.71 229.46,20.11 231.00,19.50 232.54,18.90 234.08,18.30 235.62,17.74 237.15,17.19 238.69,16.65 240.23,16.10 241.77,15.56 243.31,15.02 244.85,14.48 246.38,13.94 247.92,13.41 249.46,12.88 251.00,12.35"/><text x="31" y="80">1949</text><text x="251" y="80" text-anchor="end">1960</text></svg></figure><figure><figcaption>Seasonal</figcaption><svg viewBox="0 0 256 82" role="img" aria-label="Seasonal, January 1949 to December 1960, thousands of passengers"><line class="grid" x1="31" x2="251" y1="64.0" y2="64.0"/><text x="27" y="67.2" text-anchor="end">-110</text><line class="grid" x1="31" x2="251" y1="40.37037037037037" y2="40.37037037037037"/><text x="27" y="43.57037037037037" text-anchor="end">0</text><line class="grid" x1="31" x2="251" y1="6.0" y2="6.0"/><text x="27" y="9.2" text-anchor="end">160</text><polyline fill="none" class="curve seasonal" points="31.00,42.77 32.54,41.31 34.08,38.53 35.62,39.40 37.15,41.84 38.69,38.78 40.23,35.71 41.77,36.15 43.31,38.34 44.85,42.81 46.38,46.14 47.92,42.65 49.46,42.90 51.00,41.66 52.54,38.76 54.08,40.15 55.62,42.09 57.15,37.95 58.69,34.67 60.23,34.72 61.77,38.28 63.31,43.05 64.85,46.97 66.38,43.19 67.92,43.10 69.46,42.07 71.00,39.00 72.54,40.89 74.08,42.27 75.62,37.12 77.15,33.55 78.69,33.26 80.23,38.19 81.77,43.32 83.31,47.88 84.85,43.81 86.38,43.27 87.92,42.55 89.46,39.23 91.00,41.52 92.54,42.35 94.08,36.27 95.62,32.34 97.15,31.80 98.69,38.10 100.23,43.53 101.77,48.70 103.31,44.47 104.85,43.86 106.38,43.85 107.92,39.63 109.46,41.81 111.00,41.96 112.54,35.29 114.08,30.25 115.62,30.41 117.15,37.89 118.69,44.00 120.23,50.05 121.77,45.35 123.31,44.49 124.85,45.40 126.38,40.10 127.92,41.93 129.46,41.67 131.00,34.17 132.54,27.50 134.08,28.95 135.62,37.34 137.15,44.80 138.69,51.93 140.23,46.35 141.77,45.32 143.31,47.13 144.85,40.42 146.38,41.84 147.92,41.53 149.46,32.68 151.00,24.64 152.54,26.94 154.08,36.79 155.62,45.73 157.15,53.64 158.69,47.32 160.23,46.17 161.77,48.95 163.31,41.32 164.85,41.95 166.38,41.59 167.92,31.31 169.46,21.94 171.00,23.80 172.54,36.60 174.08,46.33 175.62,55.17 177.15,48.33 178.69,47.23 180.23,50.88 181.77,42.53 183.31,42.46 184.85,41.16 186.38,30.25 187.92,19.56 189.46,19.87 191.00,36.36 192.54,46.84 194.08,56.59 195.62,50.06 197.15,47.99 198.69,52.42 200.23,44.87 201.77,42.36 203.31,40.73 204.85,29.53 206.38,16.65 207.92,16.01 209.46,36.07 211.00,47.05 212.54,58.45 214.08,51.69 215.62,48.64 217.15,53.94 218.69,47.15 220.23,42.35 221.77,40.32 223.31,28.79 224.85,13.65 226.38,12.20 227.92,35.90 229.46,47.21 231.00,60.41 232.54,53.40 234.08,49.23 235.62,55.37 237.15,49.49 238.69,42.34 240.23,39.87 241.77,28.06 243.31,10.61 244.85,8.52 246.38,35.67 247.92,47.36 249.46,62.41 251.00,55.12"/><text x="31" y="80">1949</text><text x="251" y="80" text-anchor="end">1960</text></svg></figure><figure><figcaption>Residual</figcaption><svg viewBox="0 0 256 82" role="img" aria-label="Residual, January 1949 to December 1960, thousands of passengers"><line class="grid" x1="31" x2="251" y1="64.0" y2="64.0"/><text x="27" y="67.2" text-anchor="end">-30</text><line class="grid" x1="31" x2="251" y1="35.0" y2="35.0"/><text x="27" y="38.2" text-anchor="end">0</text><line class="grid" x1="31" x2="251" y1="6.0" y2="6.0"/><text x="27" y="9.2" text-anchor="end">30</text><polyline fill="none" class="curve residual" points="31.00,34.42 32.54,35.89 34.08,35.55 35.62,35.25 37.15,32.72 38.69,33.69 40.23,35.65 41.77,34.41 43.31,36.95 44.85,34.02 46.38,34.34 47.92,37.30 49.46,40.14 51.00,36.27 52.54,36.13 54.08,37.08 55.62,39.62 57.15,36.76 58.69,33.12 60.23,34.99 61.77,32.76 63.31,37.65 64.85,40.58 66.38,34.57 67.92,32.29 69.46,34.23 71.00,23.18 72.54,31.45 74.08,18.89 75.62,38.63 77.15,36.79 78.69,40.38 80.23,34.93 81.77,35.34 83.31,32.54 84.85,33.81 86.38,33.77 87.92,30.67 89.46,35.51 91.00,39.23 92.54,35.91 94.08,31.79 95.62,40.11 97.15,33.20 98.69,38.97 100.23,34.05 101.77,31.08 103.31,30.76 104.85,33.43 106.38,35.33 107.92,17.43 109.46,10.23 111.00,16.92 112.54,34.81 114.08,38.58 115.62,31.47 117.15,33.02 118.69,32.14 120.23,36.39 121.77,38.85 123.31,41.44 124.85,54.55 126.38,34.79 127.92,36.28 129.46,32.81 131.00,39.88 132.54,35.69 134.08,40.62 135.62,38.66 137.15,37.20 138.69,33.45 140.23,36.74 141.77,32.25 143.31,36.42 144.85,37.48 146.38,33.00 147.92,37.31 149.46,37.57 151.00,30.32 152.54,40.35 154.08,33.80 155.62,34.16 157.15,38.12 158.69,30.64 160.23,33.56 161.77,31.26 163.31,30.23 164.85,34.44 166.38,34.33 167.92,29.49 169.46,36.87 171.00,39.14 172.54,32.75 174.08,39.15 175.62,36.13 177.15,36.09 178.69,35.40 180.23,35.65 181.77,23.25 183.31,34.32 184.85,36.31 186.38,23.35 187.92,32.51 189.46,31.74 191.00,20.77 192.54,30.86 194.08,29.46 195.62,30.59 197.15,37.59 198.69,40.35 200.23,33.10 201.77,59.21 203.31,53.35 204.85,35.54 206.38,40.90 207.92,31.94 209.46,41.33 211.00,37.70 212.54,36.36 214.08,43.60 215.62,38.33 217.15,35.38 218.69,7.72 220.23,42.85 221.77,32.91 223.31,38.81 224.85,37.87 226.38,38.24 227.92,28.88 229.46,36.64 231.00,25.29 232.54,19.81 234.08,31.50 235.62,33.15 237.15,36.65 238.69,32.33 240.23,36.87 241.77,33.22 243.31,31.69 244.85,60.59 246.38,37.15 247.92,33.98 249.46,38.88 251.00,35.03"/><text x="31" y="80">1949</text><text x="251" y="80" text-anchor="end">1960</text></svg></figure></div><p class="chart-note">Thousands of passengers. Vertical scales differ by panel.</p></template><script>
 (() => {
   const root = document.getElementById('ts-tool-call-trace');
   const rid = 'b862636ff2634af5b3350c9add26aa1e';
@@ -1762,35 +1772,135 @@ figcaption{font-weight:600;font-size:.9em}.chart-grid text{font:10px ui-monospac
   }
   const call = (name, params) => 'tools/call  ' + name + String.fromCharCode(10) + json(params);
   const who = ['Model','Widget','MCP host','Toolbox MCP server','Local storage'];
+  const docs = {
+    stl: ['Statsmodels guide to seasonal decomposition', 'https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.STL.html'],
+    toolbox: ['Toolbox results and versioning', 'https://github.com/AlirezaAK2000/time-series-toolbox/blob/main/server/registry.py#L228'],
+    tools: ['MCP tool calls and responses', 'https://modelcontextprotocol.io/specification/2025-11-25/server/tools#calling-tools'],
+    apps: ['MCP Apps architecture and lifecycle', 'https://apps.extensions.modelcontextprotocol.io/api/documents/overview.html#lifecycle'],
+    resources: ['MCP resource reads', 'https://modelcontextprotocol.io/specification/2025-11-25/server/resources#reading-resources'],
+    messaging: ['Browser postMessage API', 'https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage'],
+    appSdk: ['MCP Apps SDK for widget developers', 'https://apps.extensions.modelcontextprotocol.io/api/classes/app.App.html'],
+  };
   // Paths include the host whenever it relays a call or reply.
   const events = [
-    {title:'Request a decomposition', short:'Model → MCP host → Toolbox MCP server', paths:[[0,2,3]], details:[
-      ['Tool request',call('decompose_series',args),'code'],
-      ['Input the server reads','The model selects STL with a 12-month period. the MCP host sends the MCP request. The Toolbox MCP server reads the original registered version, checks for a complete, regular series and fits robust STL.']]},
-    {title:'Save the computed result',short:'Toolbox MCP server → Parquet and SQLite',paths:[[3,4]], details:[
-      ['Parquet · one new file','results/'+rid+'-series.parquet'+String.fromCharCode(10,10)+'144 rows × 5 columns'+String.fromCharCode(10)+'timestamp, value, trend, seasonal, residual','code'],
-      ['SQLite · one new results row','The result_id links to the dataset and input version. The row records the type, period, robust setting, variable, selection, summary, creation time and table metadata (path, columns and row count). The server writes Parquet first, then commits the SQLite row.']]},
-    {title:'Return the analysis summary', short:'Toolbox MCP server → MCP host → Model',paths:[[3,2,0]],replies:[0],details:[
-      ['Tool result received by the model',json(result),'code'],
-      ['What the model can do with it','The series count is 144. The five columns of observations stay in Parquet. The model can pass this result_id to an app opener, or call get_result with table “series” to read exact rows.']]},
-    {title:'Open the Statistics dashboard', short:'Model ⇄ MCP host ⇄ Toolbox MCP server',paths:[[0,2,3],[3,2,0]],replies:[1],details:[
-      ['Tool request',call('open_statistics',{result_id:rid}),'code'],
-      ['Launch data returned through MCP host',json(launch),'code'],
-      ['Storage','The Toolbox MCP server reads the saved result and checks that the Statistics dashboard supports STL. The launch reuses the existing result_id.']]},
-    {title:'Read the app HTML', short:'MCP host ⇄ Toolbox MCP server',paths:[[2,3],[3,2]],replies:[1],details:[
-      ['Resource request','resources/read'+String.fromCharCode(10)+json({uri}),'code'],
-      ['Resource returned to MCP host','text/html;profile=mcp-app'+String.fromCharCode(10)+'1,916,408 bytes of bundled HTML in this build','code'],
-      ['Where the address comes from','The open_statistics tool definition advertises this URI in _meta.ui.resourceUri. the MCP host can fetch the bundle early or reuse a cached copy. The bundle supplies the interface code.']]},
-    {title:'Mount the widget in chat', short:'MCP host → Statistics widget',paths:[[2,1]],details:[
-      ['MCP host hosts the view','The MCP host mounts a sandboxed iframe. The widget initializes a JSON-RPC bridge over postMessage. The host sends the opener result through ui/notifications/tool-result.'],
-      ['Launch fields used by the view',json({app:launch.app,result_id:rid}),'code']]},
-    {title:'Fetch the chart rows',short:'Statistics widget ⇄ MCP host ⇄ Toolbox MCP server',paths:[[1,2,3],[3,2,1]],replies:[1],details:[
-      ['App-only tool request',call('app_payload',{result_id:rid}),'code'],
-      ['Reply to the widget · first of 144 rows',json(firstRow),'code'],
-      ['What the widget receives','The Toolbox MCP server reads the saved result and dataset controls. The payload includes the same result_id, parameters, summary, date range and tables.series.rows. All 144 rows fit the chart limit. The host routes this app-only reply to the widget.']]},
-    {title:'Draw the charts in chat',short:'Widget renders for the user',paths:[[1]],details:[
-      ['Statistical Analysis Dashboard','Observed → value'+String.fromCharCode(10)+'Trend → trend'+String.fromCharCode(10)+'Seasonal → seasonal'+String.fromCharCode(10)+'Residual → residual','code'],
-      ['What the user sees','React gives Plotly four series on the same monthly time axis. Drawing the charts uses the payload already in the widget. Changing a parameter and selecting Run analysis computes and saves a new result_id.']]}
+    {
+      title: 'Request a decomposition',
+      short: 'Model → MCP host → Toolbox MCP server',
+      paths: [[0, 2, 3]],
+      explanation: 'The model chooses decompose_series and the host sends the request. The server fits Seasonal-Trend decomposition using LOESS (STL), where LOESS means locally estimated scatterplot smoothing.',
+      fields: [
+        ['dataset_id', 'Names the imported dataset. Here it is air_passengers.'],
+        ['version_id', 'Selects the exact data snapshot. Importing the sample produced this original version.'],
+        ['variable', 'Selects the value column, which holds monthly passenger counts.'],
+        ['period / robust', 'A cycle spans 12 observations, or one year. Robust fitting reduces the influence of unusual values.'],
+      ],
+      payloads: [['Tool and arguments', call('decompose_series', args)]],
+      sources: [docs.stl, docs.tools],
+    },
+    {
+      title: 'Save the computed result',
+      short: 'Toolbox MCP server → Local storage',
+      paths: [[3, 4]],
+      explanation: 'The server generates a result ID and writes the 144 calculated rows to a Parquet data file. It then records the run and the file location in SQLite so later calls can retrieve them.',
+      fields: [
+        ['result_id', 'Identifies this saved run and appears in the Parquet filename.'],
+        ['dataset_id / version_id', 'Record which dataset and exact input snapshot produced the result.'],
+        ['parameters', 'Records the column, period, robust setting, and any date or group selection.'],
+        ['summary / tables', 'Store summary statistics and a file index with the table path, columns, and row count.'],
+      ],
+      payloads: [['SQLite record excerpt', json({
+        ...result,
+        parameters: {variable: args.variable, period: args.period, robust: args.robust, selection: {}},
+        tables: {series: {path: 'results/' + rid + '-series.parquet', rows: 144,
+          columns: Object.keys(firstRow)}},
+      })]],
+      sources: [docs.toolbox],
+    },
+    {
+      title: 'Return the analysis summary',
+      short: 'Toolbox MCP server → MCP host → Model',
+      paths: [[3, 2, 0]],
+      replies: [0],
+      explanation: 'The server returns a compact response. The model can use the summary to answer the question and pass the result ID to the dashboard opener. The full table remains in storage.',
+      fields: [
+        ['result_id', 'Identifies the saved calculation. Pass it to open_statistics or to get_result to read exact rows.'],
+        ['result_type', 'The value stl tells the Toolbox which analysis produced the result.'],
+        ['summary.residual_std', 'The standard deviation of the unexplained part of the series, about 6.9 thousand passengers.'],
+        ['tables.series', 'Reports the 144 saved rows. The reply contains their count.'],
+      ],
+      payloads: [['Analysis response', json(result)]],
+      sources: [docs.tools, docs.toolbox],
+    },
+    {
+      title: 'Open the Statistics dashboard',
+      short: 'Model ⇄ MCP host ⇄ Toolbox MCP server',
+      paths: [[0, 2, 3], [3, 2, 0]],
+      replies: [1],
+      explanation: 'The model calls open_statistics with the ID from step 3. The server checks that the Statistics dashboard supports the saved analysis and returns the information needed to open it. This step reuses the saved calculation.',
+      fields: [
+        ['result_id', 'The only request argument. The server uses it to find the stored run.'],
+        ['app', 'The value statistics tells the frontend which view to display.'],
+        ['dataset_id / version_id', 'Identify the original input of this calculation. The server looks them up from the saved result.'],
+      ],
+      payloads: [['Tool and arguments', call('open_statistics', {result_id: rid})], ['Launch response', json(launch)]],
+      sources: [docs.apps],
+    },
+    {
+      title: 'Read the app HTML',
+      short: 'MCP host ⇄ Toolbox MCP server',
+      paths: [[2, 3], [3, 2]],
+      replies: [1],
+      explanation: 'The host gets the widget’s interface code from a separate server resource. It can fetch the code ahead of this step or reuse an earlier download.',
+      fields: [
+        ['_meta.ui.resourceUri', 'The tool definition advertises the address of the HTML resource.'],
+        ['uri', 'The host passes that address to resources/read to fetch the interface.'],
+        ['mimeType', 'The value text/html;profile=mcp-app identifies the reply as HTML for an MCP App.'],
+      ],
+      payloads: [
+        ['Resource request', 'resources/read' + String.fromCharCode(10) + json({uri})],
+        ['Resource response excerpt', json({contents: [{uri, mimeType: 'text/html;profile=mcp-app'}]})],
+      ],
+      sources: [docs.resources, docs.apps],
+    },
+    {
+      title: 'Mount the widget in chat',
+      short: 'MCP host ⇄ Statistics widget',
+      paths: [[2, 1], [1, 2]],
+      explanation: 'The host opens the HTML in a sandboxed iframe, a restricted web page inside the conversation. The widget and host set up their message channel using ui/initialize. The host then delivers the opener’s result to the widget over the browser’s postMessage API.',
+      fields: [
+        ['ui/notifications/tool-result', 'The host sends this notification to hand the widget the tool result.'],
+        ['app / result_id', 'The widget reads which view to show and which saved run to load.'],
+      ],
+      payloads: [['Fields the widget reads from the launch response', json({app: launch.app, result_id: rid})]],
+      sources: [docs.apps, docs.messaging],
+    },
+    {
+      title: 'Fetch the chart rows',
+      short: 'Statistics widget ⇄ MCP host ⇄ Toolbox MCP server',
+      paths: [[1, 2, 3], [3, 2, 1]],
+      replies: [1],
+      explanation: 'The widget calls app_payload through the host with the saved result ID. The server reads the chart data and returns all 144 rows for this example to the widget.',
+      fields: [
+        ['result_id', 'Selects the same saved calculation returned at step 3.'],
+        ['tables.series.rows', 'Contains the numerical chart data. Each row represents one month.'],
+        ['timestamp / value', 'Give the month and its observed passenger count. The other columns hold the trend, seasonal effect, and residual.'],
+      ],
+      payloads: [
+        ['App-only tool and arguments', call('app_payload', {result_id: rid})],
+        ['Response excerpt · first of 144 rows', json({result_id: rid, tables: {
+          series: {total_rows: 144, rows: [firstRow]},
+        }})],
+      ],
+      sources: [docs.appSdk],
+    },
+    {
+      title: 'Draw the charts in chat',
+      short: 'Widget renders charts for the user',
+      paths: [[1]],
+      explanation: 'The widget plots the original counts, the long-term trend, the yearly pattern, and the remaining variation on the same timeline.',
+      sources: [docs.stl],
+      charts: true,
+    },
   ];
   const ns = 'http://www.w3.org/2000/svg';
   function el(tag, cls, text) {
@@ -1847,17 +1957,42 @@ figcaption{font-weight:600;font-size:.9em}.chart-grid text{font:10px ui-monospac
     document.getElementById('current-route').textContent=events[index].short;
     document.getElementById('prev').disabled=index===0;
     document.getElementById('next').disabled=index===events.length-1;
-    body.replaceChildren();
-    if(index===7) {
-      body.append(document.getElementById('charts').content.cloneNode(true));
-      return;
+    const step = events[index];
+    body.replaceChildren(el('p', 'step-explanation', step.explanation));
+    if (step.fields) {
+      const fields = el('dl', 'field-guide');
+      for (const [field, description] of step.fields) {
+        const name = el('dt');
+        name.append(el('code', '', field));
+        fields.append(name, el('dd', '', description));
+      }
+      body.append(fields);
     }
-    events[index].details.forEach(([heading,content,kind])=>{
-      const section=el('section');section.append(el('h3','',heading));
-      if(kind==='code'){const pre=el('pre');pre.append(el('code','',content));section.append(pre);}
-      else section.append(el('p','',content));
-      body.append(section);
-    });
+    if (step.charts) body.append(document.getElementById('charts').content.cloneNode(true));
+    if (step.payloads) {
+      const examples = el('details', 'payload');
+      examples.append(el('summary', '', step.payloads.length === 1 ? 'View example payload' : 'View example request and response'));
+      for (const [label, content] of step.payloads) {
+        const section = el('section');
+        const pre = el('pre');
+        pre.append(el('code', '', content));
+        section.append(el('h3', '', label), pre);
+        examples.append(section);
+      }
+      body.append(examples);
+    }
+    const reading = el('ul', 'step-sources');
+    reading.setAttribute('aria-label', 'Further reading');
+    for (const [label, url] of step.sources) {
+      const item = el('li');
+      const link = el('a', '', label);
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      item.append(link);
+      reading.append(item);
+    }
+    body.append(reading);
   }
   document.getElementById('prev').addEventListener('click',()=>select(Math.max(0,current-1)));
   document.getElementById('next').addEventListener('click',()=>select(Math.min(events.length-1,current+1)));
