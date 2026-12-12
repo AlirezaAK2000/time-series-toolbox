@@ -1,0 +1,10 @@
+services:
+  toolbox:
+    build: .
+    init: true
+    volumes:
+      - toolbox-data:/data
+
+volumes:
+  toolbox-data:
+    name: time-series-toolbox-data

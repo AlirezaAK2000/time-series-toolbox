@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how Claude opens interactive time series charts. Explore all five Toolbox widgets with AirPassengers.">
+  <title>Time Series Toolbox · Project showcase</title>
+  <link rel="stylesheet" href="./assets/showcase.css">
+  <script defer src="./assets/widget-demo/showcase.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./index.html"><span aria-hidden="true">∿</span> Time Series Toolbox</a>
+    <nav aria-label="Main"><a href="#widgets">Widget gallery</a><a href="#workflow">How it works</a></nav>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A local MCP server and five interactive apps</p>
+        <h1>Time series analysis<br>inside Claude</h1>
+        <p class="lede">Ask a question about your data. The Toolbox runs the analysis locally and opens an interactive chart in the conversation.</p>
+        <div class="actions"><a class="button primary" href="./air-passengers/index.html?widget=statistics">Explore AirPassengers</a><a class="under" href="./question-to-dashboard.html">Follow a tool call</a></div>
+      </div>
+      <figure class="hero-photo">
+        <img src="./assets/skytrain-1956.webp" width="1041" height="834" alt="A Douglas R4D Skytrain on the ramp at the NACA High-Speed Flight Station in 1956." fetchpriority="high">
+        <figcaption><span>Douglas R4D Skytrain, 1956</span><a href="https://www.nasa.gov/image-article/douglas-r4d-skytrain-2/">NASA / NACA</a></figcaption>
+      </figure>
+    </section>
+    <section id="widgets" class="gallery">
+      <header class="section-head">
+        <h2>Five widgets, one dataset</h2>
+        <p>AirPassengers tracks monthly international airline passengers from 1949 to 1960. Each preview uses data from an isolated Toolbox run. Open any example to use its controls and inspect the tool payloads.</p>
+      </header>
+      <div id="widget-gallery"></div>
+      <noscript>Enable JavaScript to see the five demos.</noscript>
+    </section>
+    <section id="workflow" class="workflow">
+      <div>
+        <h2>From a question to a dashboard</h2>
+        <ol>
+          <li><strong>Claude selects the tool.</strong> Claude Desktop sends the request to the local Toolbox MCP server.</li>
+          <li><strong>The server computes and saves.</strong> SQLite records the parameters, summary, and references. Parquet holds the numerical tables.</li>
+          <li><strong>The widget loads its data.</strong> Claude Desktop loads the app’s HTML. The widget requests chart rows with the same <code>result_id</code>.</li>
+        </ol>
+        <div class="actions"><a class="button primary" href="./question-to-dashboard.html">Open the interactive walkthrough</a><a class="under" href="./time-series-methods.pdf">Read the methods guide</a></div>
+      </div>
+      <a href="./time-series-architecture.svg" class="architecture"><img src="./time-series-architecture.png" width="2240" height="1488" alt="System diagram for Claude Desktop, the Toolbox MCP server, Open-Meteo, and local storage." loading="lazy"></a>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><span>Time Series Toolbox</span><a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/AirPassengers.html">AirPassengers source</a></footer>
+</body>
+</html>
