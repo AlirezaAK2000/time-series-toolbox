@@ -1836,10 +1836,11 @@ figcaption{font-weight:600;font-size:.9em}.chart-grid text{font:10px ui-monospac
       short: 'Model ⇄ MCP host ⇄ Toolbox MCP server',
       paths: [[0, 2, 3], [3, 2, 0]],
       replies: [1],
-      explanation: 'The model calls open_statistics with the ID from step 3. The server checks that the Statistics dashboard supports the saved analysis and returns the information needed to open it. This step reuses the saved calculation.',
+      explanation: 'The model calls open_statistics with the result ID from step 3. The server uses the saved analysis type to choose a dashboard. If the model calls open_explorer with this same ID, the Toolbox still opens Statistics.',
       fields: [
         ['result_id', 'The only request argument. The server uses it to find the stored run.'],
-        ['app', 'The value statistics tells the frontend which view to display.'],
+        ['result_type', 'The saved stl result type tells the server to use Statistics.'],
+        ['app', 'The value statistics tells the widget which dashboard to show.'],
         ['dataset_id / version_id', 'Identify the original input of this calculation. The server looks them up from the saved result.'],
       ],
       payloads: [['Tool and arguments', call('open_statistics', {result_id: rid})], ['Launch response', json(launch)]],

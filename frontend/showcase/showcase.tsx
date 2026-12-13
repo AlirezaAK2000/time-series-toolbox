@@ -109,7 +109,7 @@ function Trace({ run, tool, children }: {run: Replay; tool: string; children?: R
       <li><strong><code>{run.tool}</code></strong> runs the analysis and returns a summary and <code>result_id</code>.
         <div className="payloads"><div><h4>Arguments</h4><Code value={run.request}/></div><div><h4>Response</h4><Code value={run.reply}/></div></div>
       </li>
-      <li><strong><code>{tool}</code></strong> opens the widget with that ID. The host can fetch the associated HTML resource separately.
+      <li><strong><code>{tool}</code></strong> opens the widget with that ID. If the model chooses a different opener, the server still uses the dashboard that matches the saved analysis. The host can fetch the HTML resource separately.
         <div className="payloads"><div><h4>Arguments</h4><Code value={{result_id: run.reply.result_id}}/></div><div><h4>Launch payload</h4><Code value={run.launch}/></div></div>
       </li>
       <li><strong><code>app_payload</code></strong> loads the chart tables for the same ID. The widget receives the rows through the MCP host.
