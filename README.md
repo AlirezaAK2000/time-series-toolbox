@@ -225,6 +225,8 @@ For a native install, configure a local stdio server using the virtual environme
    | Anomaly Inspector | `detect_anomalies` | `open_anomalies` |
    | Forecasting and Model Comparison | `forecast_series`, `compare_forecasts`, or `backtest_models` | `open_forecasting` |
 
+   If the host chooses an opener for a different analysis type, the widget still uses the dashboard that matches the saved result.
+
 3. Change a variable, group, analysis parameter, or horizon, then run the view's update action. Plotly's toolbar supports zoom and pan. The Explorer plots variables of different units separately. The app retains recent results in its session selector; older ones remain retrievable by ID.
 4. Send a range, anomaly review, or preferred model using the app's action. To continue explicitly, say “Use `get_feedback` for feedback ID …, then continue.” To apply confirmed measurement errors, request `handle_outliers` with their feedback ID and the original result's exact version and variable. Retrieve the new version ID and use it in later exploration.
 ### Register an existing server-side file

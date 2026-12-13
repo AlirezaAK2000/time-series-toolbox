@@ -533,8 +533,13 @@ class Toolbox:
 
     def describe_view(self, result_id: str, view: str) -> Response:
         result = self.get_result(result_id)
-        if result["result_type"] not in APP_KINDS[view]:
-            raise ValueError(f"The {view} app does not display {result['result_type']} results.")
+        kind = result["result_type"]
+        if kind not in APP_KINDS[view]:
+            # The opener resources share one bundle. Its launch payload selects the actual view.
+            matching_view = next((app for app, kinds in APP_KINDS.items() if kind in kinds), None)
+            if matching_view is None:
+                raise ValueError(f"No dashboard can display this {kind!r} result. Use get_result to inspect it.")
+            view = matching_view
         return {"app": view, "result_id": result_id, "dataset_id": result["dataset_id"],
                 "version_id": result["version_id"], "result_type": result["result_type"], "summary": result["summary"]}
 

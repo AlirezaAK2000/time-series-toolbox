@@ -9,7 +9,7 @@ from server.dataset_import import DatasetImports
 from server.open_meteo import WeatherQuery
 from server.registry import ROOT, Registry
 from server.schemas import Identifier
-from server.tools import TOOLS, Toolbox
+from server.tools import APP_KINDS, TOOLS, Toolbox
 
 VIEWS = {
     "explorer": "Time Series Explorer", "statistics": "Statistical Analysis Dashboard",
@@ -34,8 +34,12 @@ def create_server(registry: Registry | None = None) -> MCPServer:
     for view, title in VIEWS.items():
         uri = f"ui://time-series/{view}.html"
         apps.add_html_resource(uri, html, name=view, title=title, prefers_border=True)
-        apps.tool(resource_uri=uri, name=f"open_{view}", title=title, structured_output=True,
-                  description=f"Open {title} for a compatible stored result ID. Use the computation tools first.")(opener(view))
+        kinds = ", ".join(sorted(APP_KINDS[view]))
+        apps.tool(
+            resource_uri=uri, name=f"open_{view}", title=title, structured_output=True,
+            description=f"Open {title} for a result_id from a completed analysis. Prefer this opener for "
+                        f"these result types: {kinds}. A result of another supported type opens in its matching app.",
+        )(opener(view))
     import_uri = "ui://time-series/import.html"
     apps.add_html_resource(import_uri, html, name="import", title="Import Dataset", prefers_border=True)
 
@@ -52,7 +56,8 @@ def create_server(registry: Registry | None = None) -> MCPServer:
 
     server = MCPServer(
         "time-series-toolbox", extensions=[apps],
-        instructions="Use compact analytical results and open the matching app with its result_id. "
+        instructions="Use the result_id and result_type from the completed analysis. "
+                     "Use open_explorer for exploration and open_statistics for decompositions (stl) or statistical results. "
                      "Grouped statistical methods and forecasts require a specific independent series. "
                      "Read saved human decisions with get_feedback. Only confirmed measurement errors are "
                      "eligible for feedback-driven masking or replacement. Use get_result for paged tables. "

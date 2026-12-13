@@ -58,8 +58,21 @@ def test_mcp_stdio_discovery_resource_refresh_and_feedback(toolbox, periodic):
                 assert opened.structured_content["app"] == "explorer"
                 payload = await session.call_tool("app_payload", {"result_id": result_id})
                 assert payload.structured_content["tables"]["series"]["total_rows"] == 240
-                error = await session.call_tool("open_anomalies", {"result_id": result_id})
-                assert error.is_error
+                redirected = await session.call_tool("open_anomalies", {"result_id": result_id})
+                assert not redirected.is_error and redirected.structured_content == opened.structured_content
+
+                decomposition = await session.call_tool("decompose_series", {
+                    "dataset_id": "fixture", "variable": "signal", "period": 24,
+                })
+                stl_id = decomposition.structured_content["result_id"]
+                from_explorer = await session.call_tool("open_explorer", {"result_id": stl_id})
+                assert not from_explorer.is_error
+                assert from_explorer.structured_content["app"] == "statistics"
+                assert from_explorer.structured_content["result_id"] == stl_id
+                assert from_explorer.structured_content["result_type"] == "stl"
+
+                missing = await session.call_tool("open_explorer", {"result_id": "missing"})
+                assert missing.is_error
                 saved = await session.call_tool("submit_feedback", {
                     "result_id": result_id, "kind": "time_range", "start": "2024-01-02", "end": "2024-01-04",
                 })
